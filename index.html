@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
@@ -3528,11 +3528,6 @@ body #main-menu-screen.active ~ #header,
 </style>
 
 <style>
-/* MOVE COMMAND CONTROLS TO ABSOLUTE SCREEN BOTTOM */
-#screen-battle .battle-bottom-controls, .battle-bottom-controls { position: fixed !important; bottom: 0 !important; left: 0 !important; right: 0 !important; width: 100vw !important; max-width: 100% !important; z-index: 99999 !important; background: #0a0a0a !important; margin: 0 !important; padding: 6px 12px 10px 12px !important; box-sizing: border-box !important; }
-</style>
-
-<style>
 /* SKILL BUTTON TWO-LINE FORMATTING & EMOJI REMOVAL FIX */
 #btn-command-skill, #btn-command-skill div { white-space: pre-wrap !important; word-break: break-word !important; line-height: 1.25 !important; font-size: 20px !important; font-weight: bold !important; text-align: center !important; justify-content: center !important; padding: 2px 4px !important; }
 #manual-commands-panel button div { gap: 0 !important; }
@@ -3619,7 +3614,7 @@ body #main-menu-screen.active ~ #header,
 
 <style>
 /* PLACE BUFFS & STATUS TAGS RIGHT ABOVE HP/MP GAUGE, AT MONSTER FEET */
-.monster-buffs-container, #buffs-e, #buffs-p { position: absolute !important; bottom: 60px !important; top: auto !important; left: 50% !important; transform: translateX(-50%) !important; display: flex !important; flex-wrap: wrap !important; justify-content: center !important; align-items: center !important; gap: 4px !important; z-index: 2000 !important; pointer-events: none !important; width: max-content !important; max-width: 100% !important; }
+.monster-buffs-container, #buffs-e, #buffs-p { position: absolute !important; bottom: 60px !important; top: auto !important; left: 50% !important; transform: translateX(-50%) !important; display: flex !important; flex-wrap: wrap !important; justify-content: center !important; align-items: center !important; gap: 4px !important; z-index: 99999 !important; pointer-events: none !important; width: max-content !important; max-width: 100% !important; }
 .monster-buffs-container span, #buffs-e span, #buffs-p span { background: rgba(13, 17, 23, 0.95) !important; border: 1.5px solid rgba(255, 215, 0, 0.9) !important; border-radius: 5px !important; padding: 2px 8px !important; font-size: 16px !important; font-weight: bold !important; color: #fff !important; text-shadow: 0 0 5px #000 !important; box-shadow: 0 2px 10px rgba(0,0,0,0.9) !important; z-index: 2001 !important; }
 </style>
 
@@ -3699,6 +3694,56 @@ body #main-menu-screen.active ~ #header,
 <style>
 /* LIFT MARGIN-BOTTOM TO 105PX TO PLENTY OVERLAP CLEARANCE */
 .enemy-cyber-card img.img3-enemy, #fi-enemy img.img3-enemy { margin-bottom: 105px !important; transform: scaleX(1) scale(0.76) !important; transform-origin: bottom center !important; }
+</style>
+
+<style>
+/* Move story-speaker tag outside the dialog box so it does not overlap dialogue text */
+.story-speaker {
+  top: -36px !important;
+  bottom: auto !important;
+}
+.story-dialog-box {
+  padding-top: 22px !important;
+}
+</style>
+
+<style>
+/* CLEAN UNIFIED BATTLE BOTTOM CONTROLS RULE */
+#battle-screen.active .battle-bottom-controls {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 90px !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 6px 12px 10px 12px !important;
+  background: #0a0a0a !important;
+  z-index: 99999 !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+#battle-screen.active .battle-bottom-controls > div {
+  height: auto !important;
+  overflow: visible !important;
+}
+#battle-screen.active .battle-bottom-controls > div:last-child > div:nth-child(1),
+#battle-screen.active .battle-bottom-controls > div:last-child > div:nth-child(2) {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#battle-screen:not(.active) .battle-bottom-controls,
+body:has(#story-dialog-overlay[style*="flex"]) .battle-bottom-controls,
+body:has(#ending-screen[style*="flex"]) .battle-bottom-controls {
+  display: none !important;
+}
+</style>
+<style>
+#story-dialog-overlay { z-index: 100000 !important; }
+#ending-screen { z-index: 100001 !important; }
 </style>
 </head>
 <body>
@@ -4619,7 +4664,7 @@ body #main-menu-screen.active ~ #header,
   <div style="display: flex; gap: 18px; justify-content: center; align-items: stretch; max-width: 1050px; width: 100%; padding: 0; box-sizing: border-box; height: 100%;">
     <!-- LEFT: Creator Form Container -->
     <div class="creator-container" style="flex: 1.2; max-width: 550px; margin: 0; display: flex; flex-direction: column; overflow: hidden;">
-      <div style="font-size:21px; font-weight:bold; color:var(--accent-gold); text-align:center; margin-bottom:8px;">🧪 新規モンスター調合</div>
+      <div style="display:flex; justify-content:center; align-items:center; gap:12px; margin-bottom:8px;"><div style="font-size:21px; font-weight:bold; color:var(--accent-gold);">🧪 新規モンスター調合</div><button type="button" onclick="showHelp('creator')" style="padding:4px 12px; font-size:14px; font-weight:bold; background:rgba(245,158,11,0.2); color:#f59e0b; border:1px solid #f59e0b; border-radius:6px; cursor:pointer;">❓ チュートリアル</button></div>
       
       <div class="step-indicator">
         <div class="step-dot active" id="step-dot-1">1<span class="step-title-inline">系統選択</span></div>
@@ -5114,52 +5159,56 @@ const SKILLS = {
   none: { name: 'なし', icon: '➖', desc: 'スキルを装備しない。', type: 'パッシブ', cat: 'その他', badge: 'none', isInitial: true },
   
   // 初期解放スキル
-  shuriken: { name: '魔力の手裏剣', icon: '🗡️', desc: '自身の攻撃力の75%相当の威力で、相手の防御を完全無視してダメージを与える。', type: 'アクティブ', cat: '攻撃系', badge: 'attack', isInitial: true },
-  midare: { name: 'みだれうち', icon: '🏹', desc: '自身の運に応じて確率で2連続攻撃を繰り出す。', type: 'アクティブ', cat: '攻撃系', badge: 'attack', isInitial: true },
-  weakmaker: { name: 'ウィークメーカー', icon: '🎯', desc: '攻撃と同時に相手の最も高い能力を数ターン弱体化させる。', type: 'アクティブ', cat: '攻撃系', badge: 'attack', isInitial: true },
-  heal: { name: 'ヒール', icon: '💖', desc: '標準的な回復魔法。自身の最大HPの30%を回復する。', type: 'アクティブ', cat: '回復系', badge: 'heal', isInitial: true },
-  regen: { name: 'リジェネレート', icon: '✨', desc: '3ターンの間、毎ターン最大HPの8%ずつ自動回復する。', type: 'アクティブ', cat: '回復系', badge: 'heal', isInitial: true },
-  soulshare: { name: 'ソウルシェア', icon: '🩸', desc: '相手のHPが自分より高い時、生命力を10奪い取る。', type: 'アクティブ', cat: '回復系', badge: 'heal', isInitial: true },
-  teppeki: { name: '鉄壁の構え', icon: '🛡️', desc: '数ターンの間、自身の防御力を倍増させる。', type: 'アクティブ', cat: '防御系', badge: 'defense', isInitial: true },
-  enmaku: { name: '煙幕', icon: '💨', desc: '煙を巻き上げ、数ターンの間相手の命中率を半減させる。', type: 'アクティブ', cat: '防御系', badge: 'defense', isInitial: true },
-  paperarmor: { name: '紙装甲の呪い', icon: '📜', desc: '数ターンの間、相手の防御力を半減させる。', type: 'アクティブ', cat: '補助系', badge: 'support', isInitial: true },
-  strengthen: { name: '筋力強化', icon: '💪', desc: '数ターンの間、自身の攻撃力を1.5倍にする。', type: 'アクティブ', cat: '補助系', badge: 'support', isInitial: true },
-  slownurse: { name: '鈍足の呪い', icon: '🐌', desc: '数ターンの間、相手の素早さを大幅に下げる。', type: 'アクティブ', cat: '補助系', badge: 'support', isInitial: true },
-  draw: { name: 'ドローイング', icon: '⏳', desc: 'このターンの互いの攻撃ダメージを無効化する。', type: 'アクティブ', cat: 'その他', badge: 'special', isInitial: true },
-  toge: { name: 'トゲトゲの甲殻', icon: '🌵', desc: '（自動発動）ダメージを受けた際、相手の素早さを低下させる。', type: 'パッシブ', cat: '防御系', badge: 'defense', isInitial: true },
-  secondwind: { name: 'セカンド風', icon: '🍃', desc: '（自動発動）HPが25%以下になった時、HPを10回復する。', type: 'パッシブ', cat: '回復系', badge: 'heal', isInitial: true },
-  firstwind: { name: '最速の風', icon: '⚡', desc: '（自動発動）最初の2ターンの間、素早さ+100を得る。', type: 'パッシブ', cat: '補助系', badge: 'support', isInitial: true },
-  shuffle: { name: 'ステータス・シャッフル', icon: '🎲', desc: '（自動発動）互いの素早さの値を入れ替える。', type: 'パッシブ', cat: 'その他', badge: 'special', isInitial: true },
+  shuriken: { name: '魔力の手裏剣', icon: '🗡️', desc: '自身の攻撃力の75%相当の威力で、相手の防御を完全無視してダメージを与える。', type: 'アクティブ', cat: '攻撃系', badge: 'attack', isInitial: true, mp: 9 },
+  midare: { name: 'みだれうち', icon: '🏹', desc: '自身の運に応じて確率で2連続攻撃を繰り出す。', type: 'アクティブ', cat: '攻撃系', badge: 'attack', isInitial: true, mp: 6 },
+  weakmaker: { name: 'ウィークメーカー', icon: '🎯', desc: '攻撃と同時に相手の最も高い能力を数ターン弱体化させる。', type: 'アクティブ', cat: '攻撃系', badge: 'attack', isInitial: true, mp: 6 },
+  heal: { name: 'ヒール', icon: '💖', desc: '標準的な回復魔法。自身の最大HPの30%を回復する。', type: 'アクティブ', cat: '回復系', badge: 'heal', isInitial: true, mp: 8 },
+  regen: { name: 'リジェネレート', icon: '✨', desc: '3ターンの間、毎ターン最大HPの8%ずつ自動回復する。', type: 'アクティブ', cat: '回復系', badge: 'heal', isInitial: true, mp: 7 },
+  soulshare: { name: 'ソウルシェア', icon: '🩸', desc: '相手のHPが自分より高い時、生命力を10奪い取る。', type: 'アクティブ', cat: '回復系', badge: 'heal', isInitial: true, mp: 4 },
+  teppeki: { name: '鉄壁の構え', icon: '🛡️', desc: '数ターンの間、自身の防御力を倍増させる。', type: 'アクティブ', cat: '防御系', badge: 'defense', isInitial: true, mp: 7 },
+  enmaku: { name: '煙幕', icon: '💨', desc: '煙を巻き上げ、数ターンの間相手の命中率を半減させる。', type: 'アクティブ', cat: '防御系', badge: 'defense', isInitial: true, mp: 6 },
+  paperarmor: { name: '紙装甲の呪い', icon: '📜', desc: '数ターンの間、相手の防御力を半減させる。', type: 'アクティブ', cat: '補助系', badge: 'support', isInitial: true, mp: 6 },
+  strengthen: { name: '筋力強化', icon: '💪', desc: '数ターンの間、自身の攻撃力を1.5倍にする。', type: 'アクティブ', cat: '補助系', badge: 'support', isInitial: true, mp: 7 },
+  slownurse: { name: '鈍足の呪い', icon: '🐌', desc: '数ターンの間、相手の素早さを大幅に下げる。', type: 'アクティブ', cat: '補助系', badge: 'support', isInitial: true, mp: 6 },
+  draw: { name: 'ドローイング', icon: '⏳', desc: 'このターンの互いの攻撃ダメージを無効化する。', type: 'アクティブ', cat: 'その他', badge: 'special', isInitial: true, mp: 6 },
+  toge: { name: 'トゲトゲの甲殻', icon: '🌵', desc: '（自動発動）ダメージを受けた際、相手の素早さを低下させる。', type: 'パッシブ', cat: '防御系', badge: 'defense', isInitial: true, mp: 4 },
+  secondwind: { name: 'セカンド風', icon: '🍃', desc: '（自動発動）HPが25%以下になった時、HPを10回復する。', type: 'パッシブ', cat: '回復系', badge: 'heal', isInitial: true, mp: 5 },
+  firstwind: { name: '最速の風', icon: '⚡', desc: '（自動発動）最初の2ターンの間、素早さ+100を得る。', type: 'パッシブ', cat: '補助系', badge: 'support', isInitial: true, mp: 9 },
+  shuffle: { name: 'ステータス・シャッフル', icon: '🎲', desc: '（自動発動）互いの素早さの値を入れ替える。', type: 'パッシブ', cat: 'その他', badge: 'special', isInitial: true, mp: 5 },
 
   // 景品・解明スキル
-  gigabreak: { name: 'ギガブレイク', icon: '⚡', desc: '自分の物理攻撃力に、さらに「運」の数値を上乗せしてダメージを与える。', type: 'アクティブ', cat: '攻撃系', badge: 'attack', scrollType: 'attack' },
-  moroha: { name: '諸刃の剣', icon: '🗡️', desc: '攻撃力を2倍にして放つ一撃。反動として最大HPの3割を失う。', type: 'アクティブ', cat: '攻撃系', badge: 'attack', scrollType: 'attack' },
-  sutemi: { name: '捨て身の突撃', icon: '💥', desc: '先制で防御無視の一撃を放つが、自身も無防備（防御0）となる。', type: 'アクティブ', cat: '攻撃系', badge: 'attack', scrollType: 'attack' },
-  ichigeki: { name: '一撃必殺', icon: '🎯', desc: '命中率は低いが、命中すれば相手を一撃で倒すか瀕死にする。', type: 'アクティブ', cat: '攻撃系', badge: 'attack', scrollType: 'attack' },
-  charge: { name: 'ハイパーチャージ', icon: '🔋', desc: '1ターン溜めて、次ターンの攻撃力を3倍に引き上げる。', type: 'アクティブ', cat: '攻撃系', badge: 'attack', scrollType: 'attack' },
-  overclock: { name: 'オーバークロック', icon: '⚙️', desc: '2ターンの間素早さを2倍にするが、終了時にダメージを受ける。', type: 'アクティブ', cat: '補助系', badge: 'support', scrollType: 'special' },
-  shadowstep: { name: 'シャドーステップ', icon: '👤', desc: '数ターンの間、相手の攻撃を高確率で回避する。', type: 'アクティブ', cat: '補助系', badge: 'support', scrollType: 'special' },
-  swap: { name: '等価交換', icon: '⚖️', desc: 'お互いの現在HPをそのまま入れ替える。', type: 'アクティブ', cat: 'その他', badge: 'special', scrollType: 'special' },
-  jackpot: { name: 'ジャックポット', icon: '🎰', desc: '運が勝っている場合、このターンの攻撃を全てクリティカルにする。', type: 'アクティブ', cat: 'その他', badge: 'special', scrollType: 'special' },
-  copy: { name: 'コピーキャット', icon: '🪞', desc: '相手が直前に発動したスキルを真似して発動する。', type: 'アクティブ', cat: 'その他', badge: 'special', scrollType: 'special' },
-  amanajaku: { name: '天邪鬼', icon: '🎭', desc: '自身の力が弱いほど相手に与えるダメージが増大する。', type: 'アクティブ', cat: 'その他', badge: 'special', scrollType: 'special' },
-  reverse: { name: 'リバースルーム', icon: '🌀', desc: '3ターンの間、素早さが遅い順に行動できるようになる。', type: 'アクティブ', cat: 'その他', badge: 'special', scrollType: 'special' },
-  parry: { name: 'パリィ', icon: '⚔️', desc: '（自動発動）相手より速い場合、最初の攻撃を受け流して無効化する。', type: 'パッシブ', cat: '防御系', badge: 'defense', scrollType: 'special' },
-  fortress: { name: '最後の砦', icon: '🏰', desc: '（自動発動）HPが2割以下になった時、1ターン無敵状態になる。', type: 'パッシブ', cat: '防御系', badge: 'defense', scrollType: 'special' },
-  recycle: { name: 'リサイクル', icon: '♻️', desc: '（自動発動）相手がスキルを放った直後、受けたダメージの半分を回復する。', type: 'パッシブ', cat: '回復系', badge: 'heal', scrollType: 'special' },
-  fdice: { name: 'フォーチュンダイス', icon: '🎲', desc: '（自動発動）戦闘開始時に運の数値が上下にランダム変動する。', type: 'パッシブ', cat: '補助系', badge: 'support', scrollType: 'special' },
-  pressure: { name: 'プレッシャー', icon: '👁️', desc: '（自動発動）相手より運が高い場合、相手の初手行動をパスさせる。', type: 'パッシブ', cat: '補助系', badge: 'support', scrollType: 'special' },
+  gigabreak: { name: 'ギガブレイク', icon: '⚡', desc: '自分の物理攻撃力に、さらに「運」の数値を上乗せしてダメージを与える。', type: 'アクティブ', cat: '攻撃系', badge: 'attack', scrollType: 'attack', mp: 8 },
+  moroha: { name: '諸刃の剣', icon: '🗡️', desc: '攻撃力を2倍にして放つ一撃。反動として最大HPの3割を失う。', type: 'アクティブ', cat: '攻撃系', badge: 'attack', scrollType: 'attack', mp: 6 },
+  sutemi: { name: '捨て身の突撃', icon: '💥', desc: '先制で防御無視の一撃を放つが、自身も無防備（防御0）となる。', type: 'アクティブ', cat: '攻撃系', badge: 'attack', scrollType: 'attack', mp: 8 },
+  ichigeki: { name: '一撃必殺', icon: '🎯', desc: '命中率は低いが、命中すれば相手を一撃で倒すか瀕死にする。', type: 'アクティブ', cat: '攻撃系', badge: 'attack', scrollType: 'attack', mp: 10 },
+  charge: { name: 'ハイパーチャージ', icon: '🔋', desc: '1ターン溜めて、次ターンの攻撃力を3倍に引き上げる。', type: 'アクティブ', cat: '攻撃系', badge: 'attack', scrollType: 'attack', mp: 7 },
+  overclock: { name: 'オーバークロック', icon: '⚙️', desc: '2ターンの間素早さを2倍にするが、終了時にダメージを受ける。', type: 'アクティブ', cat: '補助系', badge: 'support', scrollType: 'special', mp: 6 },
+  shadowstep: { name: 'シャドーステップ', icon: '👤', desc: '数ターンの間、相手の攻撃を高確率で回避する。', type: 'アクティブ', cat: '補助系', badge: 'support', scrollType: 'special', mp: 8 },
+  swap: { name: '等価交換', icon: '⚖️', desc: 'お互いの現在HPをそのまま入れ替える。', type: 'アクティブ', cat: 'その他', badge: 'special', scrollType: 'special', mp: 7 },
+  jackpot: { name: 'ジャックポット', icon: '🎰', desc: '運が勝っている場合、このターンの攻撃を全てクリティカルにする。', type: 'アクティブ', cat: 'その他', badge: 'special', scrollType: 'special', mp: 8 },
+  copy: { name: 'コピーキャット', icon: '🪞', desc: '相手が直前に発動したスキルを真似して発動する。', type: 'アクティブ', cat: 'その他', badge: 'special', scrollType: 'special', mp: 6 },
+  amanajaku: { name: '天邪鬼', icon: '🎭', desc: '自身の力が弱いほど相手に与えるダメージが増大する。', type: 'アクティブ', cat: 'その他', badge: 'special', scrollType: 'special', mp: 8 },
+  reverse: { name: 'リバースルーム', icon: '🌀', desc: '3ターンの間、素早さが遅い順に行動できるようになる。', type: 'アクティブ', cat: 'その他', badge: 'special', scrollType: 'special', mp: 7 },
+  parry: { name: 'パリィ', icon: '⚔️', desc: '（自動発動）相手より速い場合、最初の攻撃を受け流して無効化する。', type: 'パッシブ', cat: '防御系', badge: 'defense', scrollType: 'special', mp: 6 },
+  fortress: { name: '最後の砦', icon: '🏰', desc: '（自動発動）HPが2割以下になった時、1ターン無敵状態になる。', type: 'パッシブ', cat: '防御系', badge: 'defense', scrollType: 'special', mp: 9 },
+  recycle: { name: 'リサイクル', icon: '♻️', desc: '（自動発動）相手がスキルを放った直後、受けたダメージの半分を回復する。', type: 'パッシブ', cat: '回復系', badge: 'heal', scrollType: 'special', mp: 6 },
+  fdice: { name: 'フォーチュンダイス', icon: '🎲', desc: '（自動発動）戦闘開始時に運の数値が上下にランダム変動する。', type: 'パッシブ', cat: '補助系', badge: 'support', scrollType: 'special', mp: 4 },
+  pressure: { name: 'プレッシャー', icon: '👁️', desc: '（自動発動）相手より運が高い場合、相手の初手行動をパスさせる。', type: 'パッシブ', cat: '補助系', badge: 'support', scrollType: 'special', mp: 8 },
 
   // ハズレ枠スキル
-  intimidate: { name: '威嚇のポーズ', icon: '🙆', desc: '（自動発動）戦闘開始時、10%の確率で相手の攻撃力を1減少させる。', type: 'パッシブ', cat: '補助系', badge: 'support', scrollType: 'attack' },
-  playdead: { name: '死んだふり', icon: '🪦', desc: '（自動発動）HPが10%以下になった際、次の1ターン互いに行動不能にする。', type: 'パッシブ', cat: 'その他', badge: 'special', scrollType: 'defense' },
-  particularity: { name: '無駄なこだわり', icon: '🎀', desc: '（自動発動）ステータスが偶数の時のみ、相手に与えるダメージが5%増加する。', type: 'パッシブ', cat: '攻撃系', badge: 'attack', scrollType: 'special' },
-  poorcounter: { name: '未熟なカウンター', icon: '🛡️', desc: '（自動発動）被弾時、5%の確率で受けたダメージの10%を反射する。', type: 'パッシブ', cat: '防御系', badge: 'defense', scrollType: 'defense' },
-  heavyatk: { name: '大振り', icon: '🪓', desc: '（自動発動）攻撃力が15%増加するが、素早さが30%減少する。', type: 'パッシブ', cat: '攻撃系', badge: 'attack', scrollType: 'attack' },
-  luckstrike: { name: '運頼みの一突き', icon: '🎯', desc: '攻撃力に自身の運の数値を固定追加ダメージとして上乗せする。', type: 'アクティブ', cat: '攻撃系', badge: 'attack', scrollType: 'attack' },
-  selfsatisfaction: { name: '自己満足', icon: '✨', desc: '（自動発動）敵モンスターを撃破した瞬間、自身のHPを1回復する。', type: 'パッシブ', cat: '回復系', badge: 'heal', scrollType: 'special' },
-  blankshot: { name: '空砲', icon: '💨', desc: '1ターン目のみ発動可能。ダメージを与えない代わりに相手の防御力を5%下げる。', type: 'アクティブ', cat: '補助系', badge: 'support', scrollType: 'special' },
-  glassshield: { name: 'ガラスの盾', icon: '🛡️', desc: '（自動発動）最初の被弾時のみ防御力1.2倍、以降は防御力10%減少。', type: 'パッシブ', cat: '防御系', badge: 'defense', scrollType: 'defense' },
+  intimidate: { name: '威嚇のポーズ', icon: '🙆', desc: '（自動発動）戦闘開始時、10%の確率で相手の攻撃力を1減少させる。', type: 'パッシブ', cat: '補助系', badge: 'support', scrollType: 'attack', mp: 5 },
+  playdead: { name: '死んだふり', icon: '🪦', desc: '（自動発動）HPが10%以下になった際、次の1ターン互いに行動不能にする。', type: 'パッシブ', cat: 'その他', badge: 'special', scrollType: 'defense', mp: 8 },
+  particularity: { name: '無駄なこだわり', icon: '🎀', desc: '（自動発動）ステータスが偶数の時のみ、相手に与えるダメージが5%増加する。', type: 'パッシブ', cat: '攻撃系', badge: 'attack', scrollType: 'special', mp: 4 },
+  poorcounter: { name: '未熟なカウンター', icon: '🛡️', desc: '（自動発動）被弾時、5%の確率で受けたダメージの10%を反射する。', type: 'パッシブ', cat: '防御系', badge: 'defense', scrollType: 'defense', mp: 4 },
+  heavyatk: { name: '大振り', icon: '🪓', desc: '（自動発動）攻撃力が15%増加するが、素早さが30%減少する。', type: 'パッシブ', cat: '攻撃系', badge: 'attack', scrollType: 'attack', mp: 5 },
+  luckstrike: { name: '運頼みの一突き', icon: '🎯', desc: '攻撃力に自身の運の数値を固定追加ダメージとして上乗せする。', type: 'アクティブ', cat: '攻撃系', badge: 'attack', scrollType: 'attack', mp: 5 },
+  selfsatisfaction: { name: '自己満足', icon: '✨', desc: '（自動発動）敵モンスターを撃破した瞬間、自身のHPを1回復する。', type: 'パッシブ', cat: '回復系', badge: 'heal', scrollType: 'special', mp: 4 },
+  blankshot: { name: '空砲', icon: '💨', desc: '1ターン目のみ発動可能。ダメージを与えない代わりに相手の防御力を5%下げる。', type: 'アクティブ', cat: '補助系', badge: 'support', scrollType: 'special', mp: 4 },
+  glassshield: { name: 'ガラスの盾', icon: '🛡️', desc: '（自動発動）最初の被弾時のみ防御力1.2倍、以降は防御力10%減少。', type: 'パッシブ', cat: '防御系', badge: 'defense', scrollType: 'defense', mp: 5 },
+  truesight: { name: '看破の眼', icon: '👁️', desc: '2ターンの間、相手の回避・命中低下効果(煙幕・シャドーステップ等)を無視して攻撃する。命中率の基本値は残る。', type: 'アクティブ', cat: '補助系', badge: 'support', scrollType: 'special', mp: 6 },
+  dispel: { name: '解呪の風', icon: '🌪️', desc: '相手にかかっている強化効果(最速の風・筋力強化・鉄壁の構えなど)をすべて打ち消す。', type: 'アクティブ', cat: '補助系', badge: 'support', scrollType: 'special', mp: 6 },
+  manadrain: { name: 'マナドレイン', icon: '🔮', desc: '相手のMPを3奪い、自分のMPを2回復する。', type: 'アクティブ', cat: 'その他', badge: 'special', scrollType: 'special', mp: 5 },
+  konjou: { name: '不屈の根性', icon: '🔥', desc: '（自動発動）HP満タン時に致死ダメージを受けても、1回だけHP1で耐える。一撃必殺には効かない。', type: 'パッシブ', cat: '防御系', badge: 'defense', scrollType: 'defense', mp: 7 },
 };
 
 const STAT_COLORS = { hp:'#10b981', attack:'#ef4444', defense:'#3d9be9', speed:'#f59e0b', luck:'#a855f7' };
@@ -6179,14 +6228,24 @@ function updateCreatorPreview() {
   }
   
   // 3. Stats allocation values and bars
+  const sysKeyForBonus = Object.keys(MONSTER_TYPES).find(k => MONSTER_TYPES[k].label === pSys) || 'other';
+  const typeBonus = (MONSTER_TYPES[sysKeyForBonus] && MONSTER_TYPES[sysKeyForBonus].bonus) ? MONSTER_TYPES[sysKeyForBonus].bonus : {};
   const stats = creatorTemp.stats || { hp: 0, attack: 0, defense: 0, speed: 0, luck: 0 };
   const maxAlloc = 110;
   const statsKeys = ['hp', 'attack', 'defense', 'speed', 'luck'];
   statsKeys.forEach(k => {
     const val = stats[k] || 0;
+    const bVal = typeBonus[k] || 0;
     const valEl = document.getElementById(`cr-preview-val-${k}`);
     const barEl = document.getElementById(`cr-preview-bar-${k}`);
-    if (valEl) valEl.textContent = (k === 'hp') ? `${val * 5} (${val}pt)` : val;
+    if (valEl) {
+      const baseText = (k === 'hp') ? `${val * 5} (${val}pt)` : `${val}`;
+      if (bVal > 0) {
+        valEl.innerHTML = `${baseText} <span style="color:#f59e0b; font-size:0.85em; font-weight:bold;">(+${bVal}pt ボーナス)</span>`;
+      } else {
+        valEl.textContent = baseText;
+      }
+    }
     if (barEl) barEl.style.width = `${Math.min(100, (val / maxAlloc) * 100)}%`;
   });
   
@@ -6200,10 +6259,10 @@ function updateCreatorPreview() {
   const pasSk = SKILLS[passiveSkill] || null;
 
   if (actSk && actSk.id !== 'none') {
-    if (skillNameEl) skillNameEl.textContent = `👑 ${actSk.name} (8)`;
+    if (skillNameEl) skillNameEl.textContent = `👑 ${actSk.name} (${actSk.mp || 8})`;
     if (skillDescEl) skillDescEl.textContent = `【攻撃スキル】${actSk.desc}`;
   } else if (pasSk && pasSk.id !== 'none') {
-    if (skillNameEl) skillNameEl.textContent = `🛡️ ${pasSk.name} (MP8で自動発動)`;
+    if (skillNameEl) skillNameEl.textContent = `🛡️ ${pasSk.name} (MP${pasSk.mp || 8}で自動発動)`;
     if (skillDescEl) skillDescEl.textContent = `【パッシブスキル】${pasSk.desc}`;
   } else {
     if (skillNameEl) skillNameEl.textContent = 'なし';
@@ -7783,6 +7842,7 @@ function startManualCreate() {
   
   showStep(1);
   goScreen('creator');
+  if (typeof triggerFirstTimeHelp === 'function') triggerFirstTimeHelp('creator');
 }
 
 function showStep(step) {
@@ -7817,6 +7877,9 @@ function onCreatorSystemChange() {
   const sysId = document.getElementById('creator-system-select').value;
   const t = MONSTER_TYPES[sysId];
   creatorTemp.systemType = t.label;
+  if (t && t.base && (typeof creatorStep === 'undefined' || creatorStep === 1)) {
+    creatorTemp.stats = { ...t.base };
+  }
   updateCreatorPreview();
 
   // Populate Classes Select dropdown
@@ -8207,7 +8270,7 @@ function buildCreatorSkillSelector() {
       
       const descDiv = document.createElement('div');
       const badgeColor = sk.type === 'アクティブ' ? 'var(--accent-red)' : 'var(--accent-green)';
-      const typeLabel = sk.type === 'アクティブ' ? `${sk.type} (8)` : `${sk.type} (MP8で自動発動)`;
+      const typeLabel = sk.type === 'アクティブ' ? `${sk.type} (${sk.mp || 8})` : `${sk.type} (MP${sk.mp || 8}で自動発動)`;
       descDiv.innerHTML = '<strong>' + sk.icon + ' ' + sk.name + '</strong> <span style="font-size:18px; background:rgba(255,255,255,0.06); color:' + badgeColor + '; border:1px solid ' + badgeColor + '; padding:0px 3px; border-radius:3px; margin-left:4px;">' + typeLabel + '</span><br><span style="font-size:21px; color:var(--text-dim);">' + sk.desc + '</span>';
       item.appendChild(descDiv);
       container.appendChild(item);
@@ -8683,6 +8746,14 @@ function renderEnemyInfo() {
 function initBattle() {
   const pSpr = document.getElementById('fi-player'); if (pSpr) pSpr.classList.remove('monster-defeated');
   const eSpr = document.getElementById('fi-enemy'); if (eSpr) eSpr.classList.remove('monster-defeated');
+  document.querySelectorAll('.battle-bottom-controls').forEach(el => {
+    const sb = document.getElementById('battle-screen') || document.getElementById('screen-battle');
+    if (sb && el.parentNode !== sb) sb.appendChild(el);
+    el.style.setProperty('display', 'flex', 'important');
+  });
+  window._firstwindTurn1Triggered = false;
+  cutinQueue = [];
+  isCutinPlaying = false;
   console.log('initBattle started');
   
   // 1. Clear old timers and logs
@@ -8805,9 +8876,9 @@ function initBattle() {
     luck: eLck,
     mp: 10,
     maxMp: 10,
-    skill: (em.skillsList && em.skillsList.active && em.skillsList.active[0]) || (em.skill && SKILLS[em.skill] && SKILLS[em.skill].type === 'アクティブ' ? em.skill : (SKILLS[em.skill] ? 'none' : (em.skill || 'none'))),
-    passiveSkill: (em.skillsList && em.skillsList.passive && em.skillsList.passive[0]) || em.passiveSkill || (em.skill && SKILLS[em.skill] && SKILLS[em.skill].type === 'パッシブ' ? em.skill : 'none'),
-    skillsList: em.skillsList || { active: [em.skill || 'none'], passive: [em.passiveSkill || (SKILLS[em.skill] && SKILLS[em.skill].type === 'パッシブ' ? em.skill : 'none')] },
+    skill: (function(){ const a = (em.skillsList && em.skillsList.active && em.skillsList.active[0]) || (em.skill && SKILLS[em.skill] && SKILLS[em.skill].type === 'アクティブ' ? em.skill : (SKILLS[em.skill] ? 'none' : (em.skill || 'none'))); return a || 'none'; })(),
+    passiveSkill: (function(){ const a = (em.skillsList && em.skillsList.active && em.skillsList.active[0]) || (em.skill && SKILLS[em.skill] && SKILLS[em.skill].type === 'アクティブ' ? em.skill : (SKILLS[em.skill] ? 'none' : (em.skill || 'none'))); if (a && a !== 'none') return 'none'; return (em.skillsList && em.skillsList.passive && em.skillsList.passive[0]) || em.passiveSkill || (em.skill && SKILLS[em.skill] && SKILLS[em.skill].type === 'パッシブ' ? em.skill : 'none'); })(),
+    skillsList: (function(){ const a = (em.skillsList && em.skillsList.active && em.skillsList.active[0]) || (em.skill && SKILLS[em.skill] && SKILLS[em.skill].type === 'アクティブ' ? em.skill : (SKILLS[em.skill] ? 'none' : (em.skill || 'none'))); if (a && a !== 'none') return { active: [a], passive: [] }; const p = (em.skillsList && em.skillsList.passive && em.skillsList.passive[0]) || em.passiveSkill || (em.skill && SKILLS[em.skill] && SKILLS[em.skill].type === 'パッシブ' ? em.skill : 'none'); return { active: [], passive: p && p !== 'none' ? [p] : [] }; })(),
     cur: eHp, 
     max: eHp, 
     skillUsed: false,
@@ -8936,20 +9007,21 @@ function initBattle() {
     pState.passiveSkill = myPasSkill || (SKILLS[pm.skill] && SKILLS[pm.skill].type === 'パッシブ' ? pm.skill : 'none');
     
     const userSk = SKILLS[pState.skill] || SKILLS.none;
+    const reqMp = userSk.mp || 8;
     if (pState.skill === 'none' || userSk.type === 'パッシブ') {
       skillBtn.disabled = true;
       skillBtn.style.opacity = '0.5';
-      skillBtn.textContent = 'スキルなし (8)';
+      skillBtn.textContent = 'スキルなし';
     } else {
-      const canUseSkill = (pState.mp >= 8);
+      const canUseSkill = (pState.mp >= reqMp);
       skillBtn.disabled = !canUseSkill;
       skillBtn.style.opacity = canUseSkill ? '1.0' : '0.5';
-      skillBtn.textContent = userSk.name + ' (8)';
+      skillBtn.textContent = userSk.name + ' (' + reqMp + ')';
     }
     
     skillBtn.onclick = () => {
-      if (pState.mp < 8) {
-    alert('MPが足りません！（必要MP: 8）');
+      if (pState.mp < reqMp) {
+    alert('MPが足りません！（必要MP: ' + reqMp + '）');
         return;
       }
       selectCommand('skill');
@@ -8978,52 +9050,7 @@ function initBattle() {
       ? (p2pIsHost ? [ { actor: pState, opp: eState }, { actor: eState, opp: pState } ] : [ { actor: eState, opp: pState }, { actor: pState, opp: eState } ])
       : [ { actor: pState, opp: eState }, { actor: eState, opp: pState } ];
 
-    passiveActors.forEach(({ actor, opp }) => {
-      const sk = actor.skill;
-      const passives = (actor.skillsList && Array.isArray(actor.skillsList.passive)) ? actor.skillsList.passive : [];
-      
-      // フォーチュンダイス
-      if (sk === 'fdice' || passives.includes('fdice')) {
-        const roll = Math.floor(getBattleRandom() * 41) - 10;
-        actor.luck = Math.max(0, actor.luck + roll);
-        addLog('🎲 ' + actor.name + ' の「フォーチュンダイス」！ 運が ' + (roll >= 0 ? '+' + roll : roll) + ' 変動し、運:' + actor.luck + ' になった！', 'log-skill');
-      }
-      
-      // プレッシャー
-      if (sk === 'pressure' || passives.includes('pressure')) {
-        if (actor.luck > opp.luck) {
-          opp.scared = true;
-          addLog('⚡ ' + actor.name + ' の「プレッシャー」！ ' + opp.name + ' は怯えて動けない！', 'log-skill');
-        }
-      }
-      
-      // ステータス・シャッフル
-      if (sk === 'shuffle' || passives.includes('shuffle')) {
-        const tmpSpd = actor.speed;
-        actor.speed = opp.speed;
-        opp.speed = tmpSpd;
-        addLog('🔀 ' + actor.name + ' の「ステータス・シャッフル」！ お互いの素早さ(' + actor.speed + ' ⇄ ' + opp.speed + ')が入れ替わった！', 'log-skill');
-      }
-
-      // 大振り
-      if (sk === 'heavyatk' || passives.includes('heavyatk')) {
-        actor.attack = Math.floor(actor.attack * 1.15);
-        actor.speed = Math.floor(actor.speed * 0.7);
-        addLog('🪓 ' + actor.name + ' の「大振り」！ 攻撃力+15%、素早さ-30%に変動した！ (攻撃:' + actor.attack + ' / 素早さ:' + actor.speed + ')', 'log-skill');
-      }
-
-      // 威嚇のポーズ
-      if (sk === 'intimidate' || passives.includes('intimidate')) {
-        opp.attack = Math.max(1, opp.attack - 1);
-        addLog('🦁 ' + actor.name + ' の「威嚇のポーズ」！ ' + opp.name + ' の攻撃力を 1 減少させた！ (攻撃:' + opp.attack + ')', 'log-skill');
-      }
-
-      // ガラスの盾
-      if (sk === 'glassshield' || passives.includes('glassshield')) {
-        actor.glassShieldActive = true;
-        addLog('🛡️ ' + actor.name + ' は「ガラスの盾」を構えた！ 初撃の防御力1.2倍、以降10%低下！', 'log-skill');
-      }
-    });
+    // Battle-start passives moved to triggerFirstwindOnBattleStart()
 
     setHp('p', pState); setHp('e', eState);
     setBattleMode(battleMode);
@@ -9101,6 +9128,10 @@ function nextTurn() {
         setHp(i === 0 ? 'p' : 'e', actor);
       }
     }
+    if (actor.truesightTurns > 0) {
+      actor.truesightTurns--;
+      if (actor.truesightTurns === 0) addLog('👁️ ' + actor.name + ' の看破の眼が切れた。', 'log-info');
+    }
     if (actor.shadowstepTurns > 0) {
       actor.shadowstepTurns--;
       if (actor.shadowstepTurns === 0) addLog('👤 ' + actor.name + ' のシャドーステップが切れた。', 'log-info');
@@ -9173,11 +9204,12 @@ function enableCommandButtons(enable) {
   
   buttons.forEach(btn => {
     if (btn.id === 'btn-command-skill') {
-      const isSkillAvailable = enable && pMp >= 8 && pState.skill !== 'none' && userSk.type !== 'パッシブ';
+      const reqMp = userSk.mp || 8;
+      const isSkillAvailable = enable && pMp >= reqMp && pState.skill !== 'none' && userSk.type !== 'パッシブ';
       btn.disabled = !isSkillAvailable;
       btn.style.opacity = isSkillAvailable ? '1.0' : '0.5';
       const usageInfo = document.getElementById('skill-btn-usage-info');
-      if (usageInfo) usageInfo.textContent = '(8)';
+      if (usageInfo) usageInfo.textContent = '(' + reqMp + ')';
     } else {
       btn.disabled = !enable;
     }
@@ -9191,12 +9223,22 @@ function enableCommandButtons(enable) {
   }
 }
 
+function consumePassiveMp(side, state, skillId) {
+  const sk = SKILLS[skillId];
+  const reqMp = (sk && sk.mp) ? sk.mp : 0;
+  if (!state || (state.mp || 0) < reqMp) return false;
+  state.mp = Math.max(0, (state.mp || 0) - reqMp);
+  if (typeof setMp === 'function') setMp(side, state);
+  addLog('💠 ' + state.name + ' はMPを ' + reqMp + ' 消費して【' + (sk ? sk.name : skillId) + '】を発動！', 'log-skill');
+  return true;
+}
+
 function getEffectiveSpeed(state) {
   let spd = state.speed;
   if (state.slownurseTurns > 0) spd = Math.max(0, spd - 20);
   if (state.overclockTurns > 0) spd *= 2;
   const passives = (state.skillsList && Array.isArray(state.skillsList.passive)) ? state.skillsList.passive : [];
-  if (currentTurn <= 2 && (state.skill === 'firstwind' || passives.includes('firstwind'))) spd += 100;
+  if (currentTurn <= 2 && state.firstwindActive) spd += 100;
   return spd;
 }
 
@@ -9206,8 +9248,10 @@ function calculateEvasionRate(attacker, defender) {
 
   // 蝓ｺ譛ｬ險育ｮ�: 防御蛛ｴSPD + 防御蛛ｴLUKﾃ�0.5 - 謾ｻ謦😈LUKﾃ�0.5
   let evasion = defSpd + (defender.luck * 0.5) - (attacker.luck * 0.5);
-  if (defender.shadowstepTurns > 0) evasion += 20;
-  if (attacker.enmakuTurns > 0) evasion += 50;
+  if (!(attacker.truesightTurns > 0)) {
+    if (defender.shadowstepTurns > 0) evasion += 20;
+    if (attacker.enmakuTurns > 0) evasion += 50;
+  }
 
   return Math.max(0, Math.min(100, Math.floor(evasion)));
 }
@@ -9248,8 +9292,10 @@ function selectCommand(playerCmd) {
   }
 
   if (playerCmd === 'skill') {
-    if (!pState || pState.mp < 8) {
-    alert('MPが足りません！（必要MP: 8）');
+    const userSkCmd = (pState && SKILLS[pState.skill]) ? SKILLS[pState.skill] : SKILLS.none;
+    const reqMpCmd = userSkCmd.mp || 8;
+    if (!pState || pState.mp < reqMpCmd) {
+    alert('MPが足りません！（必要MP: ' + reqMpCmd + '）');
       return;
     }
   }
@@ -9267,6 +9313,7 @@ function selectCommand(playerCmd) {
   const enemyCmd = decideEnemyCommand();
 
   // Speed and absolute priorities
+  triggerFirstwindOnBattleStart();
   let pSpd = getEffectiveSpeed(pState);
   let eSpd = getEffectiveSpeed(eState);
 
@@ -9300,7 +9347,77 @@ function selectCommand(playerCmd) {
   executeTurnActions(playerCmd, enemyCmd, playerFirst);
 }
 
+function triggerFirstwindOnBattleStart() {
+  if (currentTurn !== 1 || window._firstwindTurn1Triggered) return;
+  window._firstwindTurn1Triggered = true;
+  const pairs = (currentGameMode === 'free' && (p2pConn || p2pIsBotActive))
+    ? (p2pIsHost ? [ { side: 'p', state: pState, opp: eState }, { side: 'e', state: eState, opp: pState } ] : [ { side: 'e', state: eState, opp: pState }, { side: 'p', state: pState, opp: eState } ])
+    : [ { side: 'p', state: pState, opp: eState }, { side: 'e', state: eState, opp: pState } ];
+
+  pairs.forEach(({ side, state, opp }) => {
+    if (!state || !opp) return;
+    const sk = state.skill;
+    const passives = (state.skillsList && Array.isArray(state.skillsList.passive)) ? state.skillsList.passive : [];
+    const hasP = (id) => (sk === id || passives.includes(id) || state.passiveSkill === id);
+
+    if (hasP('firstwind')) {
+      if (consumePassiveMp(side, state, 'firstwind')) {
+        state.firstwindActive = true;
+        addLog('⚡ ' + state.name + ' の「最速の風」！ 最初の2ターンの間、素早さ+100！', 'log-skill');
+        if (typeof playSkillCutin === 'function') playSkillCutin(side, 'firstwind');
+      }
+    }
+    if (hasP('fdice')) {
+      if (consumePassiveMp(side, state, 'fdice')) {
+        const roll = Math.floor(getBattleRandom() * 41) - 10;
+        state.luck = Math.max(0, state.luck + roll);
+        addLog('🎲 ' + state.name + ' の「フォーチュンダイス」！ 運が ' + (roll >= 0 ? '+' + roll : roll) + ' 変動し、運:' + state.luck + ' になった！', 'log-skill');
+        if (typeof playSkillCutin === 'function') playSkillCutin(side, 'fdice');
+      }
+    }
+    if (hasP('pressure')) {
+      if (state.luck > opp.luck && consumePassiveMp(side, state, 'pressure')) {
+        opp.scared = true;
+        addLog('⚡ ' + state.name + ' の「プレッシャー」！ ' + opp.name + ' は怯えて動けない！', 'log-skill');
+        if (typeof playSkillCutin === 'function') playSkillCutin(side, 'pressure');
+      }
+    }
+    if (hasP('shuffle')) {
+      if (consumePassiveMp(side, state, 'shuffle')) {
+        const tmpSpd = state.speed;
+        state.speed = opp.speed;
+        opp.speed = tmpSpd;
+        addLog('🔀 ' + state.name + ' の「ステータス・シャッフル」！ お互いの素早さ(' + state.speed + ' ⇄ ' + opp.speed + ')が入れ替わった！', 'log-skill');
+        if (typeof playSkillCutin === 'function') playSkillCutin(side, 'shuffle');
+      }
+    }
+    if (hasP('heavyatk')) {
+      if (consumePassiveMp(side, state, 'heavyatk')) {
+        state.attack = Math.floor(state.attack * 1.15);
+        state.speed = Math.floor(state.speed * 0.7);
+        addLog('🪓 ' + state.name + ' の「大振り」！ 攻撃力+15%、素早さ-30%に変動した！ (攻撃:' + state.attack + ' / 素早さ:' + state.speed + ')', 'log-skill');
+        if (typeof playSkillCutin === 'function') playSkillCutin(side, 'heavyatk');
+      }
+    }
+    if (hasP('intimidate')) {
+      if (consumePassiveMp(side, state, 'intimidate')) {
+        opp.attack = Math.max(1, opp.attack - 1);
+        addLog('🦁 ' + state.name + ' の「威嚇のポーズ」！ ' + opp.name + ' の攻撃力を 1 減少させた！ (攻撃:' + opp.attack + ')', 'log-skill');
+        if (typeof playSkillCutin === 'function') playSkillCutin(side, 'intimidate');
+      }
+    }
+    if (hasP('glassshield')) {
+      if (consumePassiveMp(side, state, 'glassshield')) {
+        state.glassShieldActive = true;
+        addLog('🛡️ ' + state.name + ' は「ガラスの盾」を構えた！ 初撃の防御力1.2倍、以降10%低下！', 'log-skill');
+        if (typeof playSkillCutin === 'function') playSkillCutin(side, 'glassshield');
+      }
+    }
+  });
+}
+
 function triggerAutoAction() {
+  triggerFirstwindOnBattleStart();
   const playerCmd = decidePlayerAutoCommand();
   const enemyCmd = decideEnemyCommand();
 
@@ -9383,7 +9500,8 @@ function decideEnemyCommand() {
   const eMp = (eState.mp !== undefined) ? eState.mp : 10;
 
   // MP 8対･荳翫〒スキル繧剃ｽｿ逕ｨ蜿ｯ閭ｽ
-  if (sk !== 'none' && enemySk.type === 'アクティブ' && eMp >= 8) {
+  const enemyReqMp = enemySk.mp || 8;
+  if (sk !== 'none' && enemySk.type === 'アクティブ' && eMp >= enemyReqMp) {
     if (['heal', 'pray', 'soulshare', 'fukutsu'].includes(sk)) {
       if (sk === 'fukutsu' && eState.cur === 1) return 'skill';
       if (hpPct <= 0.4) return 'skill';
@@ -9393,7 +9511,7 @@ function decideEnemyCommand() {
   }
 
   // MP縺御ｸ崎ｶｳ縺励※縺�ｋ髫帙√メ繝｣繝ｼ繧ｸ繧�ぎ繝ｼ繝峨〒蜉ｹ邇�ｈ縺舟P繧定ｲｯ繧√ｋ
-  if (eMp < 8) {
+  if (eMp < enemyReqMp) {
     if (!eState.charged && getBattleRandom() < 0.3) return 'charge';
     if (hpPct <= 0.3 && getBattleRandom() < 0.25) return 'defend';
   }
@@ -9503,7 +9621,9 @@ function processCutinQueue() {
     overlay.classList.add("enemy-cutin");
   }
   void overlay.offsetWidth; // force reflow
-  overlay.classList.add("active");
+  requestAnimationFrame(() => {
+    overlay.classList.add("active");
+  });
   
   setTimeout(() => {
     overlay.classList.remove("active");
@@ -9684,7 +9804,9 @@ function _execSingleActionInner(actorSide, cmd, targetSide, targetCmd, onComplet
     activeTimers.push(t);
 
   } else if (cmd === 'skill') {
-    actor.mp = Math.max(0, (actor.mp || 0) - 8);
+    const usedSkInfo = SKILLS[actor.skill] || {};
+    const usedReqMp = usedSkInfo.mp || 8;
+    actor.mp = Math.max(0, (actor.mp || 0) - usedReqMp);
     setMp(actorSide, actor);
     const sk = actor.skill;
     // Reveal enemy skill on first use
@@ -9987,6 +10109,37 @@ function _execSingleActionInner(actorSide, cmd, targetSide, targetCmd, onComplet
       addLog('👤 シャドーステップ！ 3ターンの間、自身の回避率が20%増加！', 'log-info');
       onComplete();
 
+    } else if (sk === 'truesight') {
+      actor.truesightTurns = 2;
+      addLog('👁️ 看破の眼！ 2ターンの間、相手の回避・命中低下効果を無視して攻撃する！', 'log-info');
+      onComplete();
+
+    } else if (sk === 'dispel') {
+      target.firstwindActive = false;
+      target.strengthenTurns = 0;
+      target.teppekiTurns = 0;
+      target.piorimTurns = 0;
+      target.regenTurns = 0;
+      target.overclockTurns = 0;
+      target.shadowstepTurns = 0;
+      target.fortressTurns = 0;
+      target.daibogyoTurns = 0;
+      target.daibogyoActive = false;
+      target.barrier = 0;
+      target.charged = false;
+      target.truesightTurns = 0;
+      addLog('🌪️ 解呪の風！ ' + target.name + ' の強化効果をすべて打ち消した！', 'log-info');
+      onComplete();
+
+    } else if (sk === 'manadrain') {
+      const stolen = Math.min(3, target.mp || 0);
+      target.mp = Math.max(0, (target.mp || 0) - 3);
+      actor.mp = Math.min(actor.maxMp || 10, (actor.mp || 0) + 2);
+      setMp(actorSide, actor);
+      setMp(targetSide, target);
+      addLog('🔮 マナドレイン！ ' + target.name + ' のMPを ' + stolen + ' 奪い、自身のMPを 2 回復した！', 'log-info');
+      onComplete();
+
     } else if (sk === 'swap') {
       const pHP = actor.cur;
       const eHP = target.cur;
@@ -10148,14 +10301,26 @@ function processDamage(actorSide, actor, targetSide, target, rawDmg, isCrit, isS
   }
 
   // Apply final damage to HP
+  const wasFullHp = (target.cur === target.max);
   target.cur = Math.max(0, target.cur - finalDmg);
+
+  // 不屈の根性 (HP満タン時に致死ダメージを受けても1回だけHP1で耐える)
+  if (target.cur === 0 && wasFullHp && !target.konjouTriggered && hasPassive(target, 'konjou')) {
+    if (consumePassiveMp(targetSide, target, 'konjou')) {
+      target.cur = 1;
+      target.konjouTriggered = true;
+      addLog('🔥 ' + target.name + ' は【不屈の根性】でHP1で耐えた！', 'log-skill');
+    }
+  }
 
   // 自己満足 (撃破時回復)
   if (target.cur <= 0) {
     if (actor.skill === 'selfsatisfaction' || actorPassives.includes('selfsatisfaction')) {
-      actor.cur = Math.min(actor.max, actor.cur + 1);
-      addLog('✨ ' + actor.name + ' の「自己満足」！ 敵を撃破したためHPが 1 回復した！', 'log-skill');
-      setHp(actorSide, actor);
+      if (consumePassiveMp(actorSide, actor, 'selfsatisfaction')) {
+        actor.cur = Math.min(actor.max, actor.cur + 1);
+        addLog('✨ ' + actor.name + ' の「自己満足」！ 敵を撃破したためHPが 1 回復した！', 'log-skill');
+        setHp(actorSide, actor);
+      }
     }
   }
 
@@ -10217,7 +10382,7 @@ function triggerPostDamagePassives(actorSide, actor, targetSide, target, dmg, cb
 
   // 未熟なカウンター (被弾時5%の確率でダメージの10%を反射)
   if ((target.skill === 'poorcounter' || targetPassives.includes('poorcounter')) && target.cur > 0 && dmg > 0) {
-    if (getBattleRandom() < 0.05) {
+    if (getBattleRandom() < 0.05 && consumePassiveMp(targetSide, target, 'poorcounter')) {
       const reflectDmg = Math.max(1, Math.floor(dmg * 0.1));
       actor.cur = Math.max(0, actor.cur - reflectDmg);
       addLog('🛡️ ' + target.name + ' の「未熟なカウンター」！ ダメージの10%(' + reflectDmg + ')を反射した！', 'log-skill');
@@ -10470,12 +10635,14 @@ function checkAutoPassiveTrigger(actorSide, actor, targetSide, target, onComplet
 
   // Check if MP is 8 or more
   const curMp = (actor.mp !== undefined) ? actor.mp : 10;
-  if (curMp < 8) { if (typeof onComplete === "function") onComplete(); return; }
+  const pskInfo = SKILLS[psk] || {};
+  const pskReqMp = pskInfo.mp || 8;
+  if (curMp < pskReqMp) { if (typeof onComplete === "function") onComplete(); return; }
 
   // Trigger Cut-in animation for passive skill release
   playSkillCutin(actorSide, psk, () => {
     // Consume 8 MP
-    actor.mp = Math.max(0, curMp - 8);
+    actor.mp = Math.max(0, curMp - pskReqMp);
     setMp(actorSide, actor);
 
     addLog('✨ ' + actor.name + ' のパッシブスキル『' + skInfo.name + '』が自動発動！（MP 8消費 / 残MP:' + actor.mp + '）', 'log-crit');
@@ -11779,6 +11946,7 @@ function startEndingCredits() {
   }
 
   if (endingScreen) {
+    document.querySelectorAll('.battle-bottom-controls').forEach(el => el.style.setProperty('display', 'none', 'important'));
     endingScreen.style.display = 'flex';
     if (creditsContainer) {
       creditsContainer.classList.remove('roll-animation');
@@ -12818,6 +12986,11 @@ const FACILITY_HELP_DATA = {
     title: '⛩️ 異次元の祠（フリー対戦）',
     icon: '⛩️',
     text: '【異次元の祠（フリー対戦）の役割】\n・他のプレイヤーまたは練習用Botとリアルタイムに対戦できます。\n・すべてのスキルが解放されたフラットな環境で自由なビルドを試せます。'
+  },
+  creator: {
+    title: '🧪 モンスター調合チュートリアル',
+    icon: '🧬',
+    text: '【1. 系統・種類の特性】\n系統ごとに初期ステータスや得意な能力が異なります。\n・ドラゴン系：攻撃(ATK)特化\n・ゴーレム系：防御(DEF)特化\n・鳥・飛空系：攻撃(ATK)＆素早さ(SPD)型\n・獣・野獣系：運(LUK)特化\n・アンデッド系：HP特化\n・その他・追加系統：バランス型や特殊型\n\n【2. ステ振り（重要！）】\n・HPは 1ポイント振るごとに「HPが 5」増えます！（例：10pt → HP50）\n・ATK / DEF / SPD / LUK は 1ptにつき 1 増えます。\n\n【3. スキル選択】\n戦闘で使う「アクティブ」と自動発動の「パッシブ」からスキルを選んで完成させましょう！'
   }
 };
 
@@ -12871,6 +13044,9 @@ function showHelp(facility) {
     textEl.textContent = data.text;
     textEl.style.fontSize = '24px';
     textEl.style.lineHeight = '1.65';
+    textEl.style.whiteSpace = 'pre-line';
+    textEl.style.maxHeight = '55vh';
+    textEl.style.overflowY = 'auto';
   }
   
   overlay.style.display = 'flex';
